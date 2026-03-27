@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barbearia Vintage | Estilo e Tradição</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header com Navegação -->
+    <header class="header">
+      <nav class="nav">
+        <div class="logo">
+          <h1>Vintage Cut</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link">Início</a></li>
+          <li><a href="#services" class="nav-link">Serviços</a></li>
+          <li><a href="#barbers" class="nav-link">Barbeiros</a></li>
+          <li><a href="#gallery" class="nav-link">Galeria</a></li>
+          <li><a href="#contact" class="nav-link">Contato</a></li>
+          <li>
+            <a href="#" id="myAppointmentsBtn" class="nav-link"
+              >Meus Agendamentos</a
+            >
+          </li>
+          <li>
+            <a href="#" id="logoutBtn" class="nav-link" style="color: #c49a6c"
+              >Sair</a
+            >
+          </li>
+        </ul>
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName"></span>
+        </div>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Estilo que<br />Faz História</h1>
+        <p class="hero-subtitle">Corte, barba e tradição em um só lugar</p>
+        <button class="btn-primary" id="agendarBtn">Agendar Horário</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" id="clientesCount">0</span>
+          <span class="stat-label">Clientes Satisfeitos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="anosCount">0</span>
+          <span class="stat-label">Anos de Experiência</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <p class="section-subtitle">
+          Cuidados especiais para realçar seu estilo
+        </p>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Barbeiros -->
+    <section id="barbers" class="barbers">
+      <div class="container">
+        <h2 class="section-title">Nossos Barbeiros</h2>
+        <p class="section-subtitle">Profissionais altamente qualificados</p>
+        <div class="barbers-grid" id="barbersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Galeria de Cortes -->
+    <section id="gallery" class="gallery">
+      <div class="container">
+        <h2 class="section-title">Galeria de Cortes</h2>
+        <p class="section-subtitle">
+          Confira alguns dos nossos melhores trabalhos
+        </p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">O que dizem nossos clientes</h2>
+        <div class="testimonials-slider" id="testimonialsSlider"></div>
+      </div>
+    </section>
+
+    <!-- Contato e Agendamento -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3>Informações de Contato</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Centro, 101 - Muriae,MG</p>
+            <p><i class="fas fa-phone"></i> (32) 3456-7890</p>
+            <p><i class="fas fa-envelope"></i> contato@vintagecut.com.br</p>
+            <p>
+              <i class="fas fa-clock"></i> Seg-Sáb: 09h às 20h | Dom: 10h às 16h
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="contact-form">
+            <h3>Agende seu Horário</h3>
+            <form id="agendamentoForm">
+              <input type="text" id="nome" placeholder="Seu nome" required />
+              <input
+                type="tel"
+                id="telefone"
+                placeholder="Seu telefone"
+                required
+              />
+              <select id="servico" required>
+                <option value="">Selecione um serviço</option>
+              </select>
+              <select id="barbeiro" required>
+                <option value="">Selecione um barbeiro</option>
+              </select>
+              <input type="date" id="data" required />
+              <input type="time" id="horario" required />
+              <button type="submit" class="btn-primary">Agendar Agora</button>
+            </form>
+            <div id="mensagemStatus" class="status-message"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Meus Agendamentos -->
+    <section id="myAppointments" class="my-appointments" style="display: none">
+      <div class="container">
+        <h2 class="section-title">Meus Agendamentos</h2>
+        <p class="section-subtitle">Aqui estão todos os seus agendamentos</p>
+        <div id="appointmentsList" class="appointments-list">
+          <!-- Os agendamentos serão carregados via JavaScript -->
+        </div>
+        <div class="back-to-home">
+          <button class="btn-secondary" id="backToHomeBtn">
+            ← Voltar para o site
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Vintage Cut Barbearia. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Agendamento Confirmado!</h3>
+        <p id="modalMessage"></p>
+      </div>
+    </div>
+
+    <!-- Modal de Cancelamento -->
+    <div id="cancelModal" class="modal">
+      <div class="modal-content">
+        <span class="close cancel-close">&times;</span>
+        <h3>Cancelar Agendamento</h3>
+        <p id="cancelMessage">
+          Tem certeza que deseja cancelar este agendamento?
+        </p>
+        <div class="modal-buttons">
+          <button class="btn-danger" id="confirmCancelBtn">
+            Sim, cancelar
+          </button>
+          <button class="btn-secondary" id="closeCancelBtn">Não, voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="authModal" class="modal">
+      <div class="modal-content auth-modal">
+        <span class="close auth-close">&times;</span>
+        <div class="auth-container">
+          <div class="auth-tabs">
+            <button class="tab-btn active" data-tab="login">Login</button>
+            <button class="tab-btn" data-tab="register">Cadastro</button>
+          </div>
+
+          <!-- Formulário de Login -->
+          <div id="loginForm" class="auth-form active">
+            <h3>Bem-vindo de volta!</h3>
+            <form id="loginUserForm">
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="E-mail"
+                required
+              />
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Senha"
+                required
+              />
+              <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="auth-message" id="loginMessage"></p>
+          </div>
+
+          <!-- Formulário de Cadastro -->
+          <div id="registerForm" class="auth-form">
+            <h3>Crie sua conta</h3>
+            <form id="registerUserForm">
+              <input
+                type="text"
+                id="regName"
+                placeholder="Nome completo"
+                required
+              />
+              <input type="email" id="regEmail" placeholder="E-mail" required />
+              <input type="tel" id="regPhone" placeholder="Telefone" required />
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="Senha"
+                required
+              />
+              <input
+                type="password"
+                id="regConfirmPassword"
+                placeholder="Confirmar senha"
+                required
+              />
+              <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+            <p class="auth-message" id="registerMessage"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ==================== SISTEMA DE AUTENTICAÇÃO ====================
+
+      let currentCancelId = null;
+
+      // Verificar se usuário está logado
+      function checkAuth() {
+        const user = localStorage.getItem("loggedUser");
+        if (!user) {
+          showAuthModal();
+          return false;
+        }
+        return true;
+      }
+
+      // Mostrar modal de autenticação
+      function showAuthModal() {
+        const modal = document.getElementById("authModal");
+        if (modal) {
+          modal.style.display = "flex";
+          document.querySelector(".header").style.filter = "blur(5px)";
+          document.querySelectorAll("section").forEach((section) => {
+            section.style.filter = "blur(5px)";
+          });
+          document.querySelector(".footer").style.filter = "blur(5px)";
+        }
+      }
+
+      // Fechar modal de autenticação
+      function closeAuthModal() {
+        const modal = document.getElementById("authModal");
+        if (modal) {
+          modal.style.display = "none";
+          document.querySelector(".header").style.filter = "none";
+          document.querySelectorAll("section").forEach((section) => {
+            section.style.filter = "none";
+          });
+          document.querySelector(".footer").style.filter = "none";
+        }
+      }
+
+      // Cadastrar usuário
+      function registerUser(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("regName")?.value;
+        const email = document.getElementById("regEmail")?.value;
+        const phone = document.getElementById("regPhone")?.value;
+        const password = document.getElementById("regPassword")?.value;
+        const confirmPassword =
+          document.getElementById("regConfirmPassword")?.value;
+
+        if (!name || !email || !phone || !password || !confirmPassword) {
+          showAuthMessage(
+            "registerMessage",
+            "Preencha todos os campos!",
+            "error",
+          );
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showAuthMessage(
+            "registerMessage",
+            "As senhas não coincidem!",
+            "error",
+          );
+          return;
+        }
+
+        if (password.length < 6) {
+          showAuthMessage(
+            "registerMessage",
+            "A senha deve ter no mínimo 6 caracteres!",
+            "error",
+          );
+          return;
+        }
+
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        if (users.some((user) => user.email === email)) {
+          showAuthMessage("registerMessage", "E-mail já cadastrado!", "error");
+          return;
+        }
+
+        const newUser = {
+          id: Date.now(),
+          name,
+          email,
+          phone,
+          password,
+          createdAt: new Date().toISOString(),
+        };
+
+        users.push(newUser);
+        localStorage.setItem("users", JSON.stringify(users));
+
+        showAuthMessage(
+          "registerMessage",
+          "Cadastro realizado com sucesso! Faça login.",
+          "success",
+        );
+        document.getElementById("registerUserForm").reset();
+
+        setTimeout(() => {
+          document.querySelector('[data-tab="login"]').click();
+          clearAuthMessage("registerMessage");
+        }, 2000);
+      }
+
+      // Login do usuário
+      function loginUser(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail")?.value;
+        const password = document.getElementById("loginPassword")?.value;
+
+        if (!email || !password) {
+          showAuthMessage("loginMessage", "Preencha todos os campos!", "error");
+          return;
+        }
+
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        const user = users.find(
+          (u) => u.email === email && u.password === password,
+        );
+
+        if (user) {
+          localStorage.setItem(
+            "loggedUser",
+            JSON.stringify({
+              id: user.id,
+              name: user.name,
+              email: user.email,
+              phone: user.phone,
+            }),
+          );
+
+          showAuthMessage(
+            "loginMessage",
+            "Login realizado com sucesso!",
+            "success",
+          );
+
+          setTimeout(() => {
+            closeAuthModal();
+            updateUserInfo();
+            location.reload();
+          }, 1500);
+        } else {
+          showAuthMessage(
+            "loginMessage",
+            "E-mail ou senha inválidos!",
+            "error",
+          );
+        }
+      }
+
+      // Logout do usuário
+      function logoutUser() {
+        localStorage.removeItem("loggedUser");
+        updateUserInfo();
+        showAuthModal();
+      }
+
+      // Atualizar informações do usuário na interface
+      function updateUserInfo() {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        const userNameSpan = document.getElementById("userName");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (loggedUser && userNameSpan) {
+          userNameSpan.textContent = loggedUser.name.split(" ")[0];
+          if (logoutBtn) logoutBtn.style.display = "block";
+        } else if (userNameSpan) {
+          userNameSpan.textContent = "";
+          if (logoutBtn) logoutBtn.style.display = "none";
+        }
+      }
+
+      // Mostrar mensagem no modal de autenticação
+      function showAuthMessage(elementId, message, type) {
+        const messageElement = document.getElementById(elementId);
+        if (messageElement) {
+          messageElement.textContent = message;
+          messageElement.className = `auth-message ${type}`;
+          setTimeout(() => {
+            clearAuthMessage(elementId);
+          }, 3000);
+        }
+      }
+
+      function clearAuthMessage(elementId) {
+        const messageElement = document.getElementById(elementId);
+        if (messageElement) {
+          messageElement.textContent = "";
+          messageElement.className = "auth-message";
+        }
+      }
+
+      // Configurar abas do modal
+      function setupAuthTabs() {
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-tab");
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            if (tab === "login") {
+              loginForm.classList.add("active");
+              registerForm.classList.remove("active");
+            } else {
+              loginForm.classList.remove("active");
+              registerForm.classList.add("active");
+            }
+          });
+        });
+      }
+
+      // ==================== FUNÇÕES DE AGENDAMENTOS ====================
+
+      // Carregar e exibir agendamentos do usuário
+      function loadUserAppointments() {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        if (!loggedUser) return;
+
+        const allAppointments = JSON.parse(
+          localStorage.getItem("agendamentos") || "[]",
+        );
+        const userAppointments = allAppointments.filter(
+          (apt) =>
+            apt.nome === loggedUser.name || apt.telefone === loggedUser.phone,
+        );
+
+        const appointmentsList = document.getElementById("appointmentsList");
+        if (!appointmentsList) return;
+
+        if (userAppointments.length === 0) {
+          appointmentsList.innerHTML = `
+                    <div class="empty-appointments">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Nenhum agendamento encontrado</h3>
+                        <p>Você ainda não possui agendamentos. Agende seu horário agora!</p>
+                        <button class="btn-primary" id="goToBookingBtn">Agendar Horário</button>
+                    </div>
+                `;
+
+          const goToBookingBtn = document.getElementById("goToBookingBtn");
+          if (goToBookingBtn) {
+            goToBookingBtn.addEventListener("click", () => {
+              document.getElementById("myAppointments").style.display = "none";
+              document
+                .getElementById("contact")
+                .scrollIntoView({ behavior: "smooth" });
+            });
+          }
+          return;
+        }
+
+        // Ordenar por data (mais recentes primeiro)
+        userAppointments.sort((a, b) => new Date(b.data) - new Date(a.data));
+
+        appointmentsList.innerHTML = userAppointments
+          .map(
+            (apt) => `
+                <div class="appointment-card" data-id="${apt.id}">
+                    <div class="appointment-header">
+                        <h3>${apt.servico}</h3>
+                        <span class="appointment-status status-active">Agendado</span>
+                    </div>
+                    <div class="appointment-details">
+                        <p><i class="fas fa-user"></i> <strong>Cliente:</strong> ${apt.nome}</p>
+                        <p><i class="fas fa-phone"></i> <strong>Telefone:</strong> ${apt.telefone}</p>
+                        <p><i class="fas fa-cut"></i> <strong>Serviço:</strong> ${apt.servico}</p>
+                        <p><i class="fas fa-user-tie"></i> <strong>Barbeiro:</strong> ${apt.barbeiro}</p>
+                        <p><i class="fas fa-calendar"></i> <strong>Data:</strong> ${formatDate(apt.data)}</p>
+                        <p><i class="fas fa-clock"></i> <strong>Horário:</strong> ${apt.horario}</p>
+                        <p><i class="fas fa-calendar-check"></i> <strong>Agendado em:</strong> ${formatDateTime(apt.dataAgendamento)}</p>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="btn-cancel" onclick="showCancelModal(${apt.id})">
+                            <i class="fas fa-trash-alt"></i> Cancelar Agendamento
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      // Formatar data
+      function formatDate(dateString) {
+        const options = { year: "numeric", month: "long", day: "numeric" };
+        return new Date(dateString).toLocaleDateString("pt-BR", options);
+      }
+
+      // Formatar data e hora
+      function formatDateTime(dateTimeString) {
+        const options = {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        };
+        return new Date(dateTimeString).toLocaleDateString("pt-BR", options);
+      }
+
+      // Mostrar modal de cancelamento
+      function showCancelModal(appointmentId) {
+        currentCancelId = appointmentId;
+        const cancelModal = document.getElementById("cancelModal");
+        if (cancelModal) {
+          cancelModal.style.display = "flex";
+        }
+      }
+
+      // Cancelar agendamento
+      function cancelAppointment() {
+        if (!currentCancelId) return;
+
+        const allAppointments = JSON.parse(
+          localStorage.getItem("agendamentos") || "[]",
+        );
+        const appointmentToCancel = allAppointments.find(
+          (apt) => apt.id === currentCancelId,
+        );
+
+        if (!appointmentToCancel) return;
+
+        // Remover o agendamento
+        const updatedAppointments = allAppointments.filter(
+          (apt) => apt.id !== currentCancelId,
+        );
+        localStorage.setItem(
+          "agendamentos",
+          JSON.stringify(updatedAppointments),
+        );
+
+        // Fechar modal
+        document.getElementById("cancelModal").style.display = "none";
+
+        // Mostrar mensagem de sucesso
+        showCustomMessage(
+          `Agendamento de ${appointmentToCancel.servico} cancelado com sucesso!`,
+          "success",
+        );
+
+        // Recarregar lista
+        loadUserAppointments();
+
+        // Atualizar contador de clientes (diminuir)
+        const clientesElement = document.getElementById("clientesCount");
+        if (clientesElement) {
+          let current = parseInt(clientesElement.textContent);
+          if (current > 0) {
+            clientesElement.textContent = current - 1;
+          }
+        }
+
+        currentCancelId = null;
+      }
+
+      // Mostrar mensagem customizada
+      function showCustomMessage(message, type) {
+        // Criar um toast temporário
+        const toast = document.createElement("div");
+        toast.className = `toast-message ${type}`;
+        toast.innerHTML = `<i class="fas ${type === "success" ? "fa-check-circle" : "fa-exclamation-circle"}"></i> ${message}`;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.remove();
+        }, 3000);
+      }
+
+      // Mostrar página de agendamentos
+      function showMyAppointments() {
+        if (!checkAuth()) return;
+
+        // Esconder todas as outras seções
+        document
+          .querySelectorAll("section:not(.my-appointments)")
+          .forEach((section) => {
+            section.style.display = "none";
+          });
+        document.querySelector(".footer").style.display = "none";
+
+        // Mostrar a seção de agendamentos
+        const appointmentsSection = document.getElementById("myAppointments");
+        if (appointmentsSection) {
+          appointmentsSection.style.display = "block";
+          loadUserAppointments();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Voltar para o site principal
+      function backToHome() {
+        // Mostrar todas as seções novamente
+        document
+          .querySelectorAll("section:not(.my-appointments)")
+          .forEach((section) => {
+            section.style.display = "block";
+          });
+        document.querySelector(".footer").style.display = "block";
+
+        // Esconder a seção de agendamentos
+        const appointmentsSection = document.getElementById("myAppointments");
+        if (appointmentsSection) {
+          appointmentsSection.style.display = "none";
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ==================== DADOS DO SITE ====================
+      const services = [
+        {
+          id: 1,
+          name: "Corte Clássico",
+          price: "R$ 50,00",
+          icon: "fas fa-cut",
+          duration: "30min",
+        },
+        {
+          id: 2,
+          name: "Barba Completa",
+          price: "R$ 40,00",
+          icon: "fas fa-beard",
+          duration: "30min",
+        },
+        {
+          id: 3,
+          name: "Corte + Barba",
+          price: "R$ 80,00",
+          icon: "fas fa-scissors",
+          duration: "60min",
+        },
+        {
+          id: 4,
+          name: "Pigmentação",
+          price: "R$ 60,00",
+          icon: "fas fa-paint-brush",
+          duration: "45min",
+        },
+        {
+          id: 5,
+          name: "Hidratação",
+          price: "R$ 35,00",
+          icon: "fas fa-water",
+          duration: "20min",
+        },
+        {
+          id: 6,
+          name: "Pézinho",
+          price: "R$ 25,00",
+          icon: "fas fa-shoe-prints",
+          duration: "15min",
+        },
+      ];
+
+      const barbers = [
+        {
+          id: 1,
+          name: "Carlos Silva",
+          specialty: "Especialista em Cortes",
+          image:
+            "https://img.freepik.com/fotos-premium/barbeiro-usando-tesoura-barbeiro-brutal-cortando-cabelo-barbeiro-servindo-em-barbearia-barbearia-homem-com-barba-vermelha-barbeiro-em-barbearia-isolado-em-preto_474717-168040.jpg",
+        },
+        {
+          id: 2,
+          name: "Roberto Santos",
+          specialty: "Mestre Barbeiro",
+          image:
+            "https://img.freepik.com/fotos-gratis/cabeleireiro-profissional-com-ferramentas-de-barbeiro-de-perto_1303-20984.jpg",
+        },
+        {
+          id: 3,
+          name: "Fernando Lima",
+          specialty: "Especialista em Barba",
+          image:
+            "https://img.freepik.com/fotos-premium/retrato-de-barbeiro-masculino-tatuado-detem-uma-tesoura-afiada-e-uma-lamina_613910-8228.jpg",
+        },
+      ];
+
+      const galleryCuts = [
+        {
+          id: 1,
+          name: "Corte Degradê",
+          description: "Estilo moderno e sofisticado",
+          image:
+            "https://i.pinimg.com/originals/b9/e8/34/b9e8341b5ca4f4d8e435b1c3e5697b48.jpg",
+        },
+        {
+          id: 2,
+          name: "Corte Social",
+          description: "Elegância e tradição",
+          image:
+            "https://i0.wp.com/www.canalmasculino.com.br/wp-content/uploads/2017/08/cortes-cabelo-masculinos-slick-back-02-570x834.jpg?resize=570%2C834",
+        },
+        {
+          id: 3,
+          name: "Barba Perfeita",
+          description: "Acabamento impecável",
+          image:
+            "https://i.pinimg.com/236x/c6/88/d1/c688d186a9a929e69d412d8343945cb2.jpg",
+        },
+        {
+          id: 4,
+          name: "Corte Navalhado",
+          description: "Precisão e detalhe",
+          image:
+            "https://salaovirtual.org/wp-content/uploads/2021/05/degrade-maquina-navalha.jpg",
+        },
+        {
+          id: 5,
+          name: "Moicano",
+          description: "Estilo vintage",
+          image:
+            "https://i.pinimg.com/736x/98/6a/80/986a804d8e7db28b177d465afcd1720c.jpg",
+        },
+        {
+          id: 6,
+          name: "Corte Moderno",
+          description: "Tendência atual",
+          image:
+            "https://negociosdebeleza.beautyfair.com.br/wp-content/uploads/2025/10/corte-de-cabelo-masculino-moderno-01.jpeg",
+        },
+      ];
+
+      const testimonials = [
+        {
+          name: "João Paulo",
+          text: "Excelente serviço! Atendimento impecável e ambiente muito agradável. Recomendo a todos!",
+          rating: 5,
+        },
+        {
+          name: "Marcos Oliveira",
+          text: "Melhor barbearia da região! Profissionais muito qualificados e atenciosos.",
+          rating: 5,
+        },
+        {
+          name: "André Costa",
+          text: "Sempre saio satisfeito. Cortes precisos e ambiente vintage muito charmoso.",
+          rating: 5,
+        },
+      ];
+
+      // ==================== FUNÇÕES DE CARREGAMENTO ====================
+      function loadServices() {
+        const servicesGrid = document.getElementById("servicesGrid");
+        if (!servicesGrid) return;
+
+        servicesGrid.innerHTML = services
+          .map(
+            (service) => `
+                <div class="service-card">
+                    <i class="${service.icon} service-icon"></i>
+                    <h3>${service.name}</h3>
+                    <p>Duração: ${service.duration}</p>
+                    <span class="service-price">${service.price}</span>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function loadBarbers() {
+        const barbersGrid = document.getElementById("barbersGrid");
+        if (!barbersGrid) return;
+
+        barbersGrid.innerHTML = barbers
+          .map(
+            (barber) => `
+                <div class="barber-card">
+                    <img src="${barber.image}" alt="${barber.name}">
+                    <h3>${barber.name}</h3>
+                    <p>${barber.specialty}</p>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function loadGallery() {
+        const galleryGrid = document.getElementById("galleryGrid");
+        if (!galleryGrid) return;
+
+        galleryGrid.innerHTML = galleryCuts
+          .map(
+            (cut) => `
+                <div class="gallery-card">
+                    <img src="${cut.image}" alt="${cut.name}">
+                    <h3>${cut.name}</h3>
+                    <p>${cut.description}</p>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function loadTestimonials() {
+        const slider = document.getElementById("testimonialsSlider");
+        if (!slider) return;
+
+        slider.innerHTML = testimonials
+          .map(
+            (testimonial) => `
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"${testimonial.text}"</p>
+                    <h4>${testimonial.name}</h4>
+                    ${'<i class="fas fa-star" style="color: #ffc107;"></i>'.repeat(testimonial.rating)}
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function loadFormSelects() {
+        const servicoSelect = document.getElementById("servico");
+        const barbeiroSelect = document.getElementById("barbeiro");
+
+        if (servicoSelect) {
+          servicoSelect.innerHTML =
+            '<option value="">Selecione um serviço</option>' +
+            services
+              .map(
+                (service) =>
+                  `<option value="${service.name}">${service.name} - ${service.price}</option>`,
+              )
+              .join("");
+        }
+
+        if (barbeiroSelect) {
+          barbeiroSelect.innerHTML =
+            '<option value="">Selecione um barbeiro</option>' +
+            barbers
+              .map(
+                (barber) =>
+                  `<option value="${barber.name}">${barber.name} - ${barber.specialty}</option>`,
+              )
+              .join("");
+        }
+      }
+
+      // ==================== FUNÇÕES DE ANIMAÇÃO ====================
+      function animateNumbers() {
+        const clientesElement = document.getElementById("clientesCount");
+        const anosElement = document.getElementById("anosCount");
+
+        if (!clientesElement || !anosElement) return;
+
+        const targetClientes = 1520;
+        const targetAnos = 8;
+        let currentClientes = 0;
+        let currentAnos = 0;
+
+        const interval = setInterval(() => {
+          if (currentClientes < targetClientes) {
+            currentClientes += Math.ceil(targetClientes / 50);
+            if (currentClientes > targetClientes)
+              currentClientes = targetClientes;
+            clientesElement.textContent = currentClientes;
+          }
+
+          if (currentAnos < targetAnos) {
+            currentAnos += Math.ceil(targetAnos / 30);
+            if (currentAnos > targetAnos) currentAnos = targetAnos;
+            anosElement.textContent = currentAnos;
+          }
+
+          if (
+            currentClientes === targetClientes &&
+            currentAnos === targetAnos
+          ) {
+            clearInterval(interval);
+          }
+        }, 40);
+      }
+
+      // ==================== FUNÇÕES DO FORMULÁRIO ====================
+      function showStatusMessage(message, type) {
+        const statusDiv = document.getElementById("mensagemStatus");
+        if (!statusDiv) return;
+
+        statusDiv.textContent = message;
+        statusDiv.className = `status-message ${type}`;
+
+        setTimeout(() => {
+          statusDiv.textContent = "";
+          statusDiv.className = "status-message";
+        }, 5000);
+      }
+
+      function showConfirmationModal(message) {
+        const modal = document.getElementById("modal");
+        const modalMessage = document.getElementById("modalMessage");
+
+        if (modal && modalMessage) {
+          modalMessage.textContent = message;
+          modal.style.display = "flex";
+
+          const closeBtn = modal.querySelector(".close");
+          closeBtn.onclick = () => (modal.style.display = "none");
+          modal.onclick = (e) => {
+            if (e.target === modal) modal.style.display = "none";
+          };
+        }
+      }
+
+      function handleAgendamento(event) {
+        event.preventDefault();
+
+        if (!checkAuth()) {
+          return;
+        }
+
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        const nome = document.getElementById("nome")?.value;
+        const telefone = document.getElementById("telefone")?.value;
+        const servico = document.getElementById("servico")?.value;
+        const barbeiro = document.getElementById("barbeiro")?.value;
+        const data = document.getElementById("data")?.value;
+        const horario = document.getElementById("horario")?.value;
+
+        if (!nome || !telefone || !servico || !barbeiro || !data || !horario) {
+          showStatusMessage("Por favor, preencha todos os campos!", "error");
+          return;
+        }
+
+        const selectedDate = new Date(data);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (selectedDate < today) {
+          showStatusMessage("Por favor, selecione uma data futura!", "error");
+          return;
+        }
+
+        const hour = parseInt(horario.split(":")[0]);
+        if (hour < 9 || hour > 20) {
+          showStatusMessage(
+            "Horário indisponível. Funcionamos das 09h às 20h!",
+            "error",
+          );
+          return;
+        }
+
+        const agendamentos = JSON.parse(
+          localStorage.getItem("agendamentos") || "[]",
+        );
+        const novoAgendamento = {
+          id: Date.now(),
+          nome,
+          telefone,
+          servico,
+          barbeiro,
+          data,
+          horario,
+          dataAgendamento: new Date().toISOString(),
+          userEmail: loggedUser.email,
+          userName: loggedUser.name,
+        };
+        agendamentos.push(novoAgendamento);
+        localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
+
+        event.target.reset();
+
+        showConfirmationModal(
+          `Agendamento confirmado!\n\nNome: ${nome}\nServiço: ${servico}\nBarbeiro: ${barbeiro}\nData: ${data}\nHorário: ${horario}\n\nAguardamos você!`,
+        );
+
+        const clientesElement = document.getElementById("clientesCount");
+        if (clientesElement) {
+          let current = parseInt(clientesElement.textContent);
+          clientesElement.textContent = current + 1;
+        }
+      }
+
+      // ==================== FUNÇÕES DE UI/UX ====================
+      function smoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+              const navMenu = document.querySelector(".nav-menu");
+              const hamburger = document.querySelector(".hamburger");
+              if (navMenu.classList.contains("active")) {
+                navMenu.classList.remove("active");
+                hamburger.classList.remove("active");
+              }
+            }
+          });
+        });
+      }
+
+      function mobileMenu() {
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (hamburger && navMenu) {
+          hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+          });
+        }
+      }
+
+      function headerScroll() {
+        const header = document.querySelector(".header");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 100) {
+            header.style.background = "rgba(0, 0, 0, 0.98)";
+            header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.3)";
+          } else {
+            header.style.background = "rgba(0, 0, 0, 0.95)";
+            header.style.boxShadow = "none";
+          }
+        });
+      }
+
+      function scrollReveal() {
+        const sections = document.querySelectorAll(
+          "section:not(.my-appointments)",
+        );
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        sections.forEach((section) => {
+          section.style.opacity = "0";
+          section.style.transform = "translateY(30px)";
+          section.style.transition = "all 0.6s ease";
+          observer.observe(section);
+        });
+      }
+
+      function setupHeroButton() {
+        const agendarBtn = document.getElementById("agendarBtn");
+        if (agendarBtn) {
+          agendarBtn.addEventListener("click", () => {
+            if (checkAuth()) {
+              const contactSection = document.getElementById("contact");
+              if (contactSection) {
+                contactSection.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          });
+        }
+      }
+
+      function setupPhoneMask() {
+        const telefoneInput = document.getElementById("telefone");
+        if (telefoneInput) {
+          telefoneInput.addEventListener("input", (e) => {
+            let value = e.target.value.replace(/\D/g, "");
+            if (value.length >= 11) {
+              value = value.replace(/^(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+            } else if (value.length >= 7) {
+              value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+            } else if (value.length >= 3) {
+              value = value.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+            }
+            e.target.value = value;
+          });
+        }
+      }
+
+      function setMinDate() {
+        const dataInput = document.getElementById("data");
+        if (dataInput) {
+          const today = new Date().toISOString().split("T")[0];
+          dataInput.min = today;
+        }
+      }
+
+      // ==================== INICIALIZAÇÃO ====================
+      document.addEventListener("DOMContentLoaded", () => {
+        const loggedUser = localStorage.getItem("loggedUser");
+        if (!loggedUser) {
+          showAuthModal();
+        } else {
+          updateUserInfo();
+        }
+
+        loadServices();
+        loadBarbers();
+        loadGallery();
+        loadTestimonials();
+        loadFormSelects();
+        animateNumbers();
+        smoothScroll();
+        mobileMenu();
+        headerScroll();
+        scrollReveal();
+        setupHeroButton();
+        setupPhoneMask();
+        setMinDate();
+        setupAuthTabs();
+
+        const form = document.getElementById("agendamentoForm");
+        if (form) {
+          form.addEventListener("submit", handleAgendamento);
+        }
+
+        const loginForm = document.getElementById("loginUserForm");
+        if (loginForm) {
+          loginForm.addEventListener("submit", loginUser);
+        }
+
+        const registerForm = document.getElementById("registerUserForm");
+        if (registerForm) {
+          registerForm.addEventListener("submit", registerUser);
+        }
+
+        const logoutBtn = document.getElementById("logoutBtn");
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            logoutUser();
+          });
+        }
+
+        const myAppointmentsBtn = document.getElementById("myAppointmentsBtn");
+        if (myAppointmentsBtn) {
+          myAppointmentsBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            showMyAppointments();
+          });
+        }
+
+        const backToHomeBtn = document.getElementById("backToHomeBtn");
+        if (backToHomeBtn) {
+          backToHomeBtn.addEventListener("click", backToHome);
+        }
+
+        const authClose = document.querySelector(".auth-close");
+        if (authClose) {
+          authClose.addEventListener("click", closeAuthModal);
+        }
+
+        const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+        if (confirmCancelBtn) {
+          confirmCancelBtn.addEventListener("click", cancelAppointment);
+        }
+
+        const closeCancelBtn = document.getElementById("closeCancelBtn");
+        if (closeCancelBtn) {
+          closeCancelBtn.addEventListener("click", () => {
+            document.getElementById("cancelModal").style.display = "none";
+            currentCancelId = null;
+          });
+        }
+
+        const cancelClose = document.querySelector(".cancel-close");
+        if (cancelClose) {
+          cancelClose.addEventListener("click", () => {
+            document.getElementById("cancelModal").style.display = "none";
+            currentCancelId = null;
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
